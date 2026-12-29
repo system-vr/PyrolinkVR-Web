@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PyrolinkVR — Ultra-Low-Latency Hybrid Foveated PC VR Streaming</title>
+  <meta name="description" content="Stream crystal-clear PC VR over Wi-Fi, Direct USB 3, or Ethernet to Play For Dream MR, Meta Quest 3, Meta Quest Pro, and Steam Frame using Hybrid Foveated GPU wavelet streaming." />
+  <meta name="keywords" content="PyrolinkVR, PCVR streaming, wireless VR, foveated streaming, eye-tracked foveation, Play For Dream MR, Meta Quest 3, Steam Frame, OpenXR, SteamVR, PyroWave, USB VR streaming" />
+  <meta name="theme-color" content="#050811" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://system-vr.github.io/PyrolinkVR/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PyrolinkVR" />
+  <meta property="og:title" content="PyrolinkVR — Ultra-Low-Latency PC VR Streaming" />
+  <meta property="og:description" content="Razor-sharp eye-tracked Hybrid Foveated PC VR over Wi-Fi, USB 3, or Ethernet for Play For Dream MR, Meta Quest 3/Pro, Steam Frame, and more." />
+  <meta property="og:url" content="https://system-vr.github.io/PyrolinkVR/" />
+  <meta property="og:image" content="https://system-vr.github.io/PyrolinkVR/assets/img/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PyrolinkVR cyberpunk HUD overview card" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PyrolinkVR — Ultra-Low-Latency PC VR Streaming" />
+  <meta name="twitter:description" content="Hybrid Foveated PC VR streaming over Wi-Fi, Direct USB 3, or Ethernet. Free &amp; open source for Windows and Linux." />
+  <meta name="twitter:image" content="https://system-vr.github.io/PyrolinkVR/assets/img/og-card.png" />
+
+  <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/pyrolinkvr_logo.svg" />
+  <link rel="apple-touch-icon" href="./assets/img/pyrolinkvr_logo_tile_256.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "PyrolinkVR",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, Android, SteamOS",
+      "url": "https://system-vr.github.io/PyrolinkVR/",
+      "downloadUrl": "https://github.com/system-vr/PyrolinkVR/releases/latest",
+      "codeRepository": "https://github.com/system-vr/PyrolinkVR",
+      "image": "https://system-vr.github.io/PyrolinkVR/assets/img/og-card.png",
+      "description": "Free, open-source, ultra-low-latency PC VR streamer powered by Hybrid Foveated Streaming (HEVC periphery + PyroWave GPU wavelet focus) over Wi-Fi, Direct USB 3, or Ethernet.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "PyrolinkVR In-Headset Streaming Demo",
+      "description": "Real-time in-headset capture of PyrolinkVR wireless PC VR streaming using PyroWave foveated GPU wavelet compression.",
+      "thumbnailUrl": "https://system-vr.github.io/PyrolinkVR/assets/img/video-poster.png",
+      "contentUrl": "https://system-vr.github.io/PyrolinkVR/assets/video/demo.mp4",
+      "uploadDate": "2026-12-29"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./" aria-label="PyrolinkVR Home">
+        <span class="brand-icon-wrap">
+          <img src="./assets/img/pyrolinkvr_logo_tile_256.png" alt="PyrolinkVR logo" width="42" height="42" />
+        </span>
+        <span>
+          <span class="brand-title-row">
+            <span class="brand-name">PYROLINKVR</span>
+          </span>
+          <span class="brand-sub">PC VR Streamer // Hybrid Foveated</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link active" href="./">Home</a>
+        <a class="nav-link" href="#demo">Demo</a>
+        <a class="nav-link" href="#foveation">Foveation</a>
+        <a class="nav-link" href="#features">Systems</a>
+        <a class="nav-link" href="#download">Deploy</a>
+        <a class="nav-link" href="./wiki/">Wiki</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="https://github.com/system-vr/PyrolinkVR" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/system-vr/PyrolinkVR/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid-floor" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-telemetry-top">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Free &amp; Open Source</span>
+          <span style="color:var(--border-bright);">|</span>
+          <span>Windows &amp; Linux PC Hosts</span>
+        </div>
+
+        <h1>Next-Gen PC VR.<br /><span class="cyber-glitch">Sharp Where You Look.</span></h1>
+
+        <p class="hero-subtitle">
+          Stream SteamVR and OpenXR worlds over <strong>Wi-Fi, Direct USB 3, or Ethernet</strong> with ultra-low latency.
+          PyrolinkVR's <strong>Hybrid Foveated Engine</strong> pairs efficient hardware periphery encoding with razor-sharp
+          <strong>PyroWave</strong> GPU wavelet focus right on your gaze.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://github.com/system-vr/PyrolinkVR/releases/latest" target="_blank" rel="noopener noreferrer">
+            Download Latest Release
+          </a>
+          <a class="btn btn-secondary" href="./wiki/">
+            Open Wiki Guide
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/system-vr/PyrolinkVR" target="_blank" rel="noopener noreferrer">
+            Inspect on GitHub
+          </a>
+        </div>
+
+        <div class="telemetry-strip" aria-label="PyrolinkVR Highlights">
+          <div class="stat-card">
+            <span class="stat-label">STREAM ENGINE</span>
+            <span class="stat-value">Hybrid Foveated</span>
+            <span class="stat-sub">HEVC Periphery + PyroWave Focus</span>
+          </div>
+          <div class="stat-card accent-magenta">
+            <span class="stat-label">LINK CHANNELS</span>
+            <span class="stat-value">Wi-Fi / USB / LAN</span>
+            <span class="stat-sub">5/6 GHz UDP &amp; Wired Framed TCP</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">SENSORS</span>
+            <span class="stat-value">Eye, Face &amp; Hands</span>
+            <span class="stat-sub">OpenXR + Local VRChat OSC</span>
+          </div>
+          <div class="stat-card accent-amber">
+            <span class="stat-label">ENCRYPTION</span>
+            <span class="stat-value">AES-256-GCM</span>
+            <span class="stat-sub">Local X25519 &amp; SHA-256 Verified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sector-divider"></div>
+
+    <section id="demo" class="section section-tight">
+      <div class="container">
+        <p class="eyebrow">SECTOR 01 // IN-HEADSET DEMO</p>
+        <h2 class="section-title">See PyrolinkVR in Action</h2>
+        <p class="section-lead">
+          Direct in-headset capture running PyroWave foveated streaming — crisp focus detail, locked head tracking,
+          and smooth wireless delivery.
+        </p>
+
+        <div class="hud-frame-wrap">
+          <div class="hud-frame">
+            <span class="notch-top" aria-hidden="true"></span>
+            <span class="notch-top-amber" aria-hidden="true"></span>
+            <span class="notch-bottom" aria-hidden="true"></span>
+            <div class="hud-frame-inner video-shell">
+              <div class="video-bar">
+                <div class="video-bar-left">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>PYROLINKVR // HEADSET CAPTURE</span>
+                  <span class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                </div>
+                <a href="./assets/video/demo.mp4" target="_blank" rel="noopener noreferrer">OPEN MP4 &nearr;</a>
+              </div>
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" poster="./assets/img/video-poster.png">
+                  <source src="./assets/video/demo.mp4" type="video/mp4" />
+                  Your browser could not play the embedded video.
+                  <a href="./assets/video/demo.mp4" target="_blank" rel="noopener noreferrer">Download or open demo.mp4 directly</a>.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span>Note: These clips were recorded directly on the headset while streaming, which adds minor GPU/memory overhead compared to normal play.</span>
+                <span>Recorded directly on standalone VR hardware</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sector-divider"></div>
+
+    <section id="foveation" class="section">
+      <div class="container">
+        <p class="eyebrow">SECTOR 02 // INTERACTIVE DEMO</p>
+        <h2 class="section-title">Experience Hybrid Foveated Clarity</h2>
+        <p class="section-lead">
+          Move your cursor (or touch/drag) across the viewport below to simulate eye-tracked gaze.
+          PyrolinkVR concentrates <strong>PyroWave intra-frame wavelet clarity</strong> directly inside your focal zone
+          while hardware HEVC carries the surrounding peripheral view efficiently.
+        </p>
+
+        <div class="hud-frame-wrap">
+          <div class="hud-frame">
+            <span class="notch-top" aria-hidden="true"></span>
+            <span class="notch-top-amber" aria-hidden="true"></span>
+            <span class="notch-bottom" aria-hidden="true"></span>
+            <div class="hud-frame-inner hybrid-box-inner">
+              <div>
+                <span class="badge badge-cyan" style="margin-bottom:0.85rem;">Dual-Engine Split</span>
+                <h3 style="margin:0 0 0.55rem; font-size:1.5rem; color:var(--text-primary); text-transform:uppercase;">Why It Looks So Crisp</h3>
+                <p style="margin:0; color:var(--text-secondary);">
+                  Instead of cramming massive micro-OLED resolutions through one encoder, PyrolinkVR runs separate silicon
+                  paths in parallel — keeping distant horizons, HUD text, and cockpit instruments sharp even during fast eye movement.
+                </p>
+                <ul class="check-list">
+                  <li><strong>Independent intra-frame focus:</strong> Fast eye saccades and head turns stay razor-sharp because every focus frame stands on its own.</li>
+                  <li><strong>Optional 4:4:4 focus color:</strong> Switch to pure PyroWave with full-chroma focus for ultra-clean desktop reading and fine sim gauges.</li>
+                  <li><strong>Built-in Wi-Fi speed test:</strong> Measure throughput, loss, and jitter spikes inside the headset lobby before jumping into a game.</li>
+                  <li><strong>Zero cloud, zero accounts:</strong> Strictly local LAN or USB streaming protected with X25519 pairing and AES-256-GCM encryption.</li>
+                </ul>
+              </div>
+
+              <div class="fov-sim-wrap">
+                <div class="fov-sim-header">
+                  <span id="fov-gaze-readout" style="color:var(--cyan);">GAZE: +00° / +00°</span>
+                  <div class="fov-controls">
+                    <button id="btn-chroma-444" class="mini-toggle mag" type="button">4:4:4 Focus: OFF</button>
+                    <button id="btn-auto-scan" class="mini-toggle active" type="button">Auto-Scan: ON</button>
+                  </div>
+                </div>
+
+                <div id="fov-viewport" class="fov-viewport" aria-label="Interactive eye-tracked foveated streaming preview">
+                  <div class="fov-layer fov-periph"><svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulated cyberpunk VR cockpit and skyline">
+  <defs>
+    <linearGradient id="pf-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="56%" stop-color="#111033"/>
+      <stop offset="100%" stop-color="#081b2f"/>
+    </linearGradient>
+    <linearGradient id="pf-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#d946ef"/>
+    </linearGradient>
+    <linearGradient id="pf-bldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132642"/>
+      <stop offset="100%" stop-color="#070d19"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#pf-sky)"/>
+  <circle cx="320" cy="196" r="76" fill="url(#pf-sun)" opacity="0.88"/>
+  <rect x="230" y="180" width="180" height="5" fill="#111033"/>
+  <rect x="230" y="196" width="180" height="7" fill="#111033"/>
+  <rect x="230" y="214" width="180" height="9" fill="#111033"/>
+  <rect x="230" y="234" width="180" height="12" fill="#111033"/>
+  <g fill="url(#pf-bldg)" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1">
+    <rect x="18" y="128" width="54" height="154"/>
+    <rect x="78" y="96" width="44" height="186"/>
+    <rect x="128" y="150" width="60" height="132"/>
+    <rect x="194" y="112" width="38" height="170"/>
+    <rect x="410" y="106" width="46" height="176"/>
+    <rect x="462" y="142" width="58" height="140"/>
+    <rect x="526" y="88" width="44" height="194"/>
+    <rect x="576" y="132" width="48" height="150"/>
+  </g>
+  <g fill="#22d3ee" opacity="0.85">
+    <rect x="28" y="142" width="34" height="3"/><rect x="28" y="152" width="22" height="3"/><rect x="28" y="162" width="34" height="3"/><rect x="28" y="172" width="16" height="3"/>
+    <rect x="88" y="110" width="24" height="3"/><rect x="88" y="120" width="24" height="3"/><rect x="88" y="130" width="18" height="3"/><rect x="88" y="140" width="24" height="3"/>
+    <rect x="420" y="120" width="26" height="3"/><rect x="420" y="130" width="18" height="3"/><rect x="420" y="140" width="26" height="3"/>
+    <rect x="536" y="104" width="24" height="3"/><rect x="536" y="114" width="16" height="3"/><rect x="536" y="124" width="24" height="3"/><rect x="536" y="134" width="24" height="3"/>
+  </g>
+  <g fill="#e879f9" opacity="0.9">
+    <rect x="138" y="166" width="40" height="4"/><rect x="138" y="178" width="28" height="3"/>
+    <rect x="472" y="158" width="38" height="4"/><rect x="472" y="170" width="24" height="3"/>
+  </g>
+  <line x1="0" y1="276" x2="640" y2="276" stroke="#d946ef" stroke-width="2"/>
+  <g stroke="#00e5ff" stroke-opacity="0.58" stroke-width="1">
+    <line x1="320" y1="276" x2="0" y2="400"/>
+    <line x1="320" y1="276" x2="110" y2="400"/>
+    <line x1="320" y1="276" x2="215" y2="400"/>
+    <line x1="320" y1="276" x2="320" y2="400"/>
+    <line x1="320" y1="276" x2="425" y2="400"/>
+    <line x1="320" y1="276" x2="530" y2="400"/>
+    <line x1="320" y1="276" x2="640" y2="400"/>
+    <line x1="0" y1="292" x2="640" y2="292" stroke="#d946ef"/>
+    <line x1="0" y1="314" x2="640" y2="314" stroke="#d946ef"/>
+    <line x1="0" y1="344" x2="640" y2="344" stroke="#d946ef"/>
+    <line x1="0" y1="380" x2="640" y2="380" stroke="#d946ef"/>
+  </g>
+  <g font-family="monospace" font-size="11" font-weight="700">
+    <rect x="206" y="138" width="228" height="44" fill="#060d18" fill-opacity="0.88" stroke="#00e5ff" stroke-width="1.2"/>
+    <text x="218" y="156" fill="#22d3ee">NAV // LINK: ACTIVE [LOW-LAT]</text>
+    <text x="218" y="172" fill="#fbbf24">WAVELET: INTRA  •  EDGE: SHARP</text>
+    <text x="32" y="218" fill="#e879f9" font-size="10">SECTOR 07</text>
+    <text x="32" y="232" fill="#a5f3fc" font-size="9">OPTIC 4K/EYE</text>
+    <text x="488" y="214" fill="#2ee69e" font-size="10">EYE TRACK ON</text>
+    <text x="488" y="228" fill="#f0f6fa" font-size="9">CRISP SACCADES</text>
+  </g>
+</svg></div>
+                  <div class="fov-layer fov-focus"><svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulated cyberpunk VR cockpit and skyline">
+  <defs>
+    <linearGradient id="fc-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="56%" stop-color="#111033"/>
+      <stop offset="100%" stop-color="#081b2f"/>
+    </linearGradient>
+    <linearGradient id="fc-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#d946ef"/>
+    </linearGradient>
+    <linearGradient id="fc-bldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132642"/>
+      <stop offset="100%" stop-color="#070d19"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#fc-sky)"/>
+  <circle cx="320" cy="196" r="76" fill="url(#fc-sun)" opacity="0.88"/>
+  <rect x="230" y="180" width="180" height="5" fill="#111033"/>
+  <rect x="230" y="196" width="180" height="7" fill="#111033"/>
+  <rect x="230" y="214" width="180" height="9" fill="#111033"/>
+  <rect x="230" y="234" width="180" height="12" fill="#111033"/>
+  <g fill="url(#fc-bldg)" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1">
+    <rect x="18" y="128" width="54" height="154"/>
+    <rect x="78" y="96" width="44" height="186"/>
+    <rect x="128" y="150" width="60" height="132"/>
+    <rect x="194" y="112" width="38" height="170"/>
+    <rect x="410" y="106" width="46" height="176"/>
+    <rect x="462" y="142" width="58" height="140"/>
+    <rect x="526" y="88" width="44" height="194"/>
+    <rect x="576" y="132" width="48" height="150"/>
+  </g>
+  <g fill="#22d3ee" opacity="0.85">
+    <rect x="28" y="142" width="34" height="3"/><rect x="28" y="152" width="22" height="3"/><rect x="28" y="162" width="34" height="3"/><rect x="28" y="172" width="16" height="3"/>
+    <rect x="88" y="110" width="24" height="3"/><rect x="88" y="120" width="24" height="3"/><rect x="88" y="130" width="18" height="3"/><rect x="88" y="140" width="24" height="3"/>
+    <rect x="420" y="120" width="26" height="3"/><rect x="420" y="130" width="18" height="3"/><rect x="420" y="140" width="26" height="3"/>
+    <rect x="536" y="104" width="24" height="3"/><rect x="536" y="114" width="16" height="3"/><rect x="536" y="124" width="24" height="3"/><rect x="536" y="134" width="24" height="3"/>
+  </g>
+  <g fill="#e879f9" opacity="0.9">
+    <rect x="138" y="166" width="40" height="4"/><rect x="138" y="178" width="28" height="3"/>
+    <rect x="472" y="158" width="38" height="4"/><rect x="472" y="170" width="24" height="3"/>
+  </g>
+  <line x1="0" y1="276" x2="640" y2="276" stroke="#d946ef" stroke-width="2"/>
+  <g stroke="#00e5ff" stroke-opacity="0.58" stroke-width="1">
+    <line x1="320" y1="276" x2="0" y2="400"/>
+    <line x1="320" y1="276" x2="110" y2="400"/>
+    <line x1="320" y1="276" x2="215" y2="400"/>
+    <line x1="320" y1="276" x2="320" y2="400"/>
+    <line x1="320" y1="276" x2="425" y2="400"/>
+    <line x1="320" y1="276" x2="530" y2="400"/>
+    <line x1="320" y1="276" x2="640" y2="400"/>
+    <line x1="0" y1="292" x2="640" y2="292" stroke="#d946ef"/>
+    <line x1="0" y1="314" x2="640" y2="314" stroke="#d946ef"/>
+    <line x1="0" y1="344" x2="640" y2="344" stroke="#d946ef"/>
+    <line x1="0" y1="380" x2="640" y2="380" stroke="#d946ef"/>
+  </g>
+  <g font-family="monospace" font-size="11" font-weight="700">
+    <rect x="206" y="138" width="228" height="44" fill="#060d18" fill-opacity="0.88" stroke="#00e5ff" stroke-width="1.2"/>
+    <text x="218" y="156" fill="#22d3ee">NAV // LINK: ACTIVE [LOW-LAT]</text>
+    <text x="218" y="172" fill="#fbbf24">WAVELET: INTRA  •  EDGE: SHARP</text>
+    <text x="32" y="218" fill="#e879f9" font-size="10">SECTOR 07</text>
+    <text x="32" y="232" fill="#a5f3fc" font-size="9">OPTIC 4K/EYE</text>
+    <text x="488" y="214" fill="#2ee69e" font-size="10">EYE TRACK ON</text>
+    <text x="488" y="228" fill="#f0f6fa" font-size="9">CRISP SACCADES</text>
+  </g>
+</svg></div>
+                  <div class="fov-reticle" aria-hidden="true"></div>
+                  <span class="fov-hud-corner fov-hud-tl">PERIPH // HEVC</span>
+                  <span class="fov-hud-corner fov-hud-tr">FOCUS // PYROWAVE</span>
+                  <span class="fov-hud-corner fov-hud-bl">INTRA-FRAME LOCK</span>
+                  <span id="fov-chip-chroma" class="fov-hud-corner fov-hud-br">CHROMA: 4:2:0</span>
+                </div>
+
+                <div class="fov-sim-hint">
+                  <span>&gt; Move pointer or drag inside viewport to track gaze</span>
+                  <span style="color:var(--magenta-soft);">SIMULATION // ILLUSTRATIVE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sector-divider"></div>
+
+    <section id="features" class="section">
+      <div class="container">
+        <p class="eyebrow">SECTOR 03 // CORE SYSTEMS</p>
+        <h2 class="section-title">Engineered for Modern VR Hardware</h2>
+        <p class="section-lead">
+          Performance tuning, tracking hooks, and setup conveniences built straight into one clean dashboard —
+          no sprawling config files required.
+        </p>
+
+        <div class="grid-3">
+          <article class="cyber-card" data-reveal>
+            <div class="cyber-card-inner">
+              <div class="card-top-row">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/></svg>
+                </span>
+                <span class="sector-tag">SYS // 01</span>
+              </div>
+              <h3>Hybrid &amp; PyroWave Modes</h3>
+              <p>
+                Switch live between <strong>Hybrid (Default)</strong> for ultra-efficient wide-FOV clarity and pure
+                <strong>PyroWave</strong> GPU wavelet streaming — with optional <strong>4:4:4 focus color</strong> and
+                <strong>CDF 9/7</strong> wavelets for razor-sharp cockpit gauges and desktop text.
+              </p>
+            </div>
+          </article>
+
+          <article class="cyber-card" data-reveal>
+            <div class="cyber-card-inner">
+              <div class="card-top-row">
+                <span class="card-icon magenta" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                </span>
+                <span class="sector-tag">SYS // 02</span>
+              </div>
+              <h3>Wi-Fi, Direct USB 3 &amp; Ethernet</h3>
+              <p>
+                Play wirelessly on 5/6 GHz Wi-Fi with delay-based ABR and XOR-FEC recovery, plug in a USB 3 cable for
+                automatic <code>adb reverse</code> wired play, or use a USB-C Ethernet adapter with seamless unplug recovery.
+              </p>
+            </div>
+          </article>
+
+          <article class="cyber-card" data-reveal>
+            <div class="cyber-card-inner">
+              <div class="card-top-row">
+                <span class="card-icon amber" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                </span>
+                <span class="sector-tag">SYS // 03</span>
+              </div>
+              <h3>Eye, Face &amp; Hand Tracking</h3>
+              <p>
+                Implicit OpenXR passthrough delivers native eye, face, and hand tracking straight to PC VR apps,
+                forwards local <strong>VRChat OSC</strong> gaze/blink automatically, and includes anti-cheat-safe
+                <strong>Lighthouse + Camera Fingers</strong>.
+              </p>
+            </div>
+          </article>
+
+          <article class="cyber-card" data-reveal>
+            <div class="cyber-card-inner">
+              <div class="card-top-row">
+                <span class="card-icon magenta" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </span>
+                <span class="sector-tag">SYS // 04</span>
+              </div>
+              <h3>1-Click Install &amp; Verified Updates</h3>
+              <p>
+                Installs per-user with no admin rights on Windows or immutable Linux distros like Bazzite and SteamOS.
+                Includes an integrated Android USB headset installer and SHA-256-verified in-app PC self-updates.
+              </p>
+            </div>
+          </article>
+
+          <article class="cyber-card" data-reveal>
+            <div class="cyber-card-inner">
+              <div class="card-top-row">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </span>
+                <span class="sector-tag">SYS // 05</span>
+              </div>
+              <h3>3-Way Audio &amp; Mic Uplink</h3>
+              <p>
+                Route audio to <strong>Headset Only</strong>, <strong>Headset + PC</strong>, or <strong>PC Only</strong>
+                on the fly. Built-in headset microphone uplink adds live gain control and a soft-knee limiter for crisp voice chat.
+              </p>
+            </div>
+          </article>
+
+          <article class="cyber-card" data-reveal>
+            <div class="cyber-card-inner">
+              <div class="card-top-row">
+                <span class="card-icon amber" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </span>
+                <span class="sector-tag">SYS // 06</span>
+              </div>
+              <h3>HUD Telemetry &amp; Reprojection</h3>
+              <p>
+                Spot bottlenecks instantly with the chamfered in-VR HUD, desktop health diagnostics, and redacted
+                1-click log bundles. Smooth heavy titles automatically with <strong>OpenXR SpaceWarp</strong> or
+                <strong>Optical Flow</strong> reprojection.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="sector-divider"></div>
+
+    <section id="headsets" class="section section-tight">
+      <div class="container">
+        <p class="eyebrow">SECTOR 04 // COMPATIBLE HARDWARE</p>
+        <h2 class="section-title">Supported Headsets &amp; Platforms</h2>
+        <p class="section-lead">
+          Auto-detected headset profiles tune resolution, lens optics, refresh rate, and controller bindings the moment you connect.
+        </p>
+
+        <div class="headset-grid">
+          <div class="headset-card" data-reveal>
+            <span class="badge badge-cyan">Primary Target</span>
+            <h3>Play For Dream MR</h3>
+            <p>Full micro-OLED tuning, eye-tracked Hybrid Foveated streaming, face/eye tracking, and 1-click USB APK install.</p>
+          </div>
+          <div class="headset-card" data-reveal>
+            <span class="badge badge-green">Confirmed</span>
+            <h3>Meta Quest 3 &amp; Pro</h3>
+            <p>Tuned optics &amp; Touch bindings, Quest Pro eye/face tracking (with VRChat OSC), and 1-click USB APK sideloading.</p>
+          </div>
+          <div class="headset-card" data-reveal>
+            <span class="badge badge-magenta">SteamOS ARM64</span>
+            <h3>Steam Frame</h3>
+            <p>Native ARM64 Linux client (<code>steamframe-arm64.zip</code>) with zero-copy V4L2 + PyroWave and bundled installer script.</p>
+          </div>
+          <div class="headset-card" data-reveal>
+            <span class="badge badge-amber">Profiles Built In</span>
+            <h3>More OpenXR Headsets</h3>
+            <p>Built-in profiles for Quest 3S/2/1, Pico 4 / 4 Ultra / Neo 3, Samsung Galaxy XR, HTC Vive Focus, and Android 10+ OpenXR.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sector-divider"></div>
+
+    <section id="download" class="section">
+      <div class="container">
+        <p class="eyebrow">SECTOR 05 // DEPLOYMENT</p>
+        <h2 class="section-title">Up and Running in Minutes</h2>
+        <p class="section-lead">
+          Select your PC host and headset platform below. Official GitHub Releases include <code>SHA256SUMS.txt</code> checksum verification.
+        </p>
+
+        <div class="tabs-bar" role="tablist" aria-label="Installation platforms">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="tab-windows">Windows PC</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-linux">Linux / SteamOS / Bazzite</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-android">Android Headsets</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-frame">Steam Frame</button>
+        </div>
+
+        <div id="tab-windows" class="tab-panel active" role="tabpanel">
+          <div class="terminal-bar">
+            <span>~/deploy/windows-setup</span>
+            <span style="color:var(--green);">[NO ADMIN REQUIRED]</span>
+          </div>
+          <h3>Windows 10 / 11 Installer (Recommended)</h3>
+          <p style="color:var(--text-secondary); margin:0;">Installs cleanly per-user, registers SteamVR &amp; OpenXR eye/face tracking, and includes a built-in native USB installer page for Android headsets.</p>
+          <ol class="steps-list">
+            <li>Close SteamVR if it is currently running.</li>
+            <li>Download and run <code>PyrolinkVR-&lt;version&gt;-setup.exe</code> from GitHub Releases.</li>
+            <li>Pick System Tray (recommended) or Window mode, and optionally install the Android headset APK over USB directly inside the wizard.</li>
+            <li>Launch <strong>PyrolinkVR</strong> on your PC and headset, then tap <strong>Connect</strong>.</li>
+          </ol>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.1rem;">
+            <a class="btn btn-primary btn-sm" href="https://github.com/system-vr/PyrolinkVR/releases/latest" target="_blank" rel="noopener noreferrer">Download Windows Installer</a>
+            <a class="btn btn-secondary btn-sm" href="./wiki/#getting-started">Portable Zip &amp; Details &rarr;</a>
+          </div>
+        </div>
+
+        <div id="tab-linux" class="tab-panel" role="tabpanel">
+          <div class="terminal-bar">
+            <span>~/deploy/linux-host</span>
+            <span style="color:var(--cyan);">[ROOTLESS .RUN // .DEB]</span>
+          </div>
+          <h3>Linux — Bazzite, SteamOS, Ubuntu &amp; Debian</h3>
+          <p style="color:var(--text-secondary); margin:0;">Rootless <code>.run</code> installer for immutable distros (no <code>sudo</code> or overlay needed) and native <code>.deb</code> packages for Ubuntu / Debian with Wayland PipeWire &amp; Vulkan DirectMode support.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Bazzite / SteamOS / Immutable Distros
+chmod +x pyrolinkvr-*-linux-x64.run
+./pyrolinkvr-*-linux-x64.run
+
+# Ubuntu / Debian
+sudo apt install ./pyrolinkvr_*_amd64.deb</code></pre>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="./wiki/#linux-host">Full Linux Setup Guide &rarr;</a>
+        </div>
+
+        <div id="tab-android" class="tab-panel" role="tabpanel">
+          <div class="terminal-bar">
+            <span>~/deploy/android-client</span>
+            <span style="color:var(--amber);">[ANDROID VR ONLY]</span>
+          </div>
+          <h3>Android VR Headsets (Play For Dream MR, Quest, Pico, Galaxy XR)</h3>
+          <p style="color:var(--text-secondary); margin:0;">Plug your Android headset into your Windows PC with USB Debugging enabled — both the installer and desktop app verify and sideload the matching APK in one click. Or push manually via ADB:</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>adb install -r pyrolinkvr-*-android.apk</code></pre>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="./wiki/#android-headsets">Android USB &amp; Sideloading Guide &rarr;</a>
+        </div>
+
+        <div id="tab-frame" class="tab-panel" role="tabpanel">
+          <div class="terminal-bar">
+            <span>~/deploy/steam-frame</span>
+            <span style="color:var(--magenta-soft);">[NATIVE ARM64 STEAMOS]</span>
+          </div>
+          <h3>Steam Frame (Native ARM64 SteamOS Client)</h3>
+          <p style="color:var(--text-secondary); margin:0;">Steam Frame uses native SteamOS Linux — download <code>pyrolinkvr-&lt;version&gt;-steamframe-arm64.zip</code> (not the Android APK), extract on the headset, and run the installer script (or push via SteamOS Devkit Client / Frameloader):</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>chmod +x install-steamframe.sh pyrolinkvr-frame.sh
+./install-steamframe.sh</code></pre>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="./wiki/#steam-frame">Steam Frame Wiki Guide &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="hud-frame-wrap">
+          <div class="hud-frame">
+            <span class="notch-top" aria-hidden="true"></span>
+            <span class="notch-top-amber" aria-hidden="true"></span>
+            <span class="notch-bottom" aria-hidden="true"></span>
+            <div class="hud-frame-inner cta-inner">
+              <p class="eyebrow" style="justify-content:center;">INITIATE LINK // GET STARTED</p>
+              <h2>Upgrade Your PC VR Link</h2>
+              <p>
+                Grab the latest verified release from GitHub, dive into tuning and troubleshooting in the Wiki,
+                or contribute directly to open-source development.
+              </p>
+              <div class="hero-ctas" style="margin-bottom:0;">
+                <a class="btn btn-primary" href="https://github.com/system-vr/PyrolinkVR/releases/latest" target="_blank" rel="noopener noreferrer">Download PyrolinkVR</a>
+                <a class="btn btn-secondary" href="./wiki/">Open Wiki</a>
+                <a class="btn btn-ghost" href="https://github.com/system-vr/PyrolinkVR" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-display); color:var(--text-primary); letter-spacing:0.12em;">PYROLINKVR</strong>
+        <p class="footer-note">Open-source low-latency PC VR streaming for Windows, Linux, Android OpenXR, and Steam Frame.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./wiki/">Wiki</a>
+        <a href="https://github.com/system-vr/PyrolinkVR" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/system-vr/PyrolinkVR/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/system-vr/PyrolinkVR/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">&uarr;</button>
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

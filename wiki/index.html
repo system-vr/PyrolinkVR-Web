@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wiki &amp; Documentation — PyrolinkVR</title>
+  <meta name="description" content="Complete PyrolinkVR Wiki: installation for Windows, Linux, Android headsets, and Steam Frame; Hybrid Foveated &amp; PyroWave settings; Wi-Fi, USB 3 &amp; Ethernet guides; eye/face/hand tracking; and troubleshooting." />
+  <meta name="theme-color" content="#050811" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://system-vr.github.io/PyrolinkVR/wiki/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PyrolinkVR" />
+  <meta property="og:title" content="PyrolinkVR Wiki &amp; Setup Guide" />
+  <meta property="og:description" content="Step-by-step setup, video quality tuning, USB/Wi-Fi/Ethernet guides, eye &amp; face tracking, and troubleshooting for PyrolinkVR." />
+  <meta property="og:url" content="https://system-vr.github.io/PyrolinkVR/wiki/" />
+  <meta property="og:image" content="https://system-vr.github.io/PyrolinkVR/assets/img/og-card.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PyrolinkVR Wiki &amp; Setup Guide" />
+  <meta name="twitter:description" content="Complete setup, tuning, and troubleshooting documentation for PyrolinkVR." />
+  <meta name="twitter:image" content="https://system-vr.github.io/PyrolinkVR/assets/img/og-card.png" />
+
+  <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/pyrolinkvr_logo.svg" />
+  <link rel="apple-touch-icon" href="../assets/img/pyrolinkvr_logo_tile_256.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does PyrolinkVR require administrator rights to install on Windows or Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Windows installer installs per-user into %LocalAppData%\\Programs\\PyrolinkVR, and the Linux .run installer installs cleanly under ~/.local/share/pyrolinkvr with no sudo required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I install the Android APK on Steam Frame?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Steam Frame runs native SteamOS Linux (ARM64) and uses pyrolinkvr-<version>-steamframe-arm64.zip instead of the Android APK. Extract the zip on the headset and run install-steamframe.sh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which ports does PyrolinkVR use on my local network?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PyrolinkVR uses UDP 40210 for LAN discovery, UDP 40220-40260 for Wi-Fi video, tracking, and audio streaming, and TCP 40221-40222 for Direct USB 3 and Private-LAN Ethernet."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#wiki-main">Skip to wiki content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../" aria-label="PyrolinkVR Home">
+        <span class="brand-icon-wrap">
+          <img src="../assets/img/pyrolinkvr_logo_tile_256.png" alt="PyrolinkVR logo" width="42" height="42" />
+        </span>
+        <span>
+          <span class="brand-title-row">
+            <span class="brand-name">PYROLINKVR</span>
+          </span>
+          <span class="brand-sub">PC VR Streamer // Hybrid Foveated</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../">Home</a>
+        <a class="nav-link" href="../#demo">Demo</a>
+        <a class="nav-link" href="../#foveation">Foveation</a>
+        <a class="nav-link" href="../#features">Systems</a>
+        <a class="nav-link" href="../#download">Deploy</a>
+        <a class="nav-link active" href="./">Wiki</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="https://github.com/system-vr/PyrolinkVR" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/system-vr/PyrolinkVR/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="wiki-main" class="container">
+    <div class="wiki-layout">
+      <aside class="wiki-sidebar" aria-label="Wiki navigation">
+        <p class="eyebrow" style="margin-bottom:0.55rem;">INDEX // TOPICS</p>
+        <label for="wiki-search" class="skip-link">Filter wiki sections</label>
+        <input id="wiki-search" class="wiki-search" type="search" placeholder="// filter sectors..." autocomplete="off" />
+        <div id="wiki-search-meta" class="wiki-search-meta" aria-live="polite"></div>
+
+        <ul class="wiki-toc">
+          <li><a href="#getting-started" class="active">01. Getting Started (Windows)</a></li>
+          <li><a href="#linux-host">02. Linux / Bazzite / SteamOS Host</a></li>
+          <li><a href="#android-headsets">03. Android Headset Setup</a></li>
+          <li><a href="#steam-frame">04. Steam Frame (ARM64) Setup</a></li>
+          <li><a href="#connections">05. Wi-Fi, USB 3 &amp; Ethernet</a></li>
+          <li><a href="#video-quality">06. Video Modes &amp; Tuning</a></li>
+          <li><a href="#tracking">07. Eye, Face &amp; Hand Tracking</a></li>
+          <li><a href="#audio">08. Audio &amp; Microphone</a></li>
+          <li><a href="#updates">09. Self-Updater &amp; USB Updates</a></li>
+          <li><a href="#troubleshooting">10. Troubleshooting &amp; Logs</a></li>
+          <li><a href="#faq">11. Frequently Asked Questions</a></li>
+        </ul>
+
+        <div style="margin-top:1.15rem; padding-top:0.9rem; border-top:1px solid var(--border); display:grid; gap:0.5rem;">
+          <a class="btn btn-primary btn-sm" href="https://github.com/system-vr/PyrolinkVR/releases/latest" target="_blank" rel="noopener noreferrer">Download Release</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/system-vr/PyrolinkVR/issues" target="_blank" rel="noopener noreferrer">Open Issue</a>
+        </div>
+      </aside>
+
+      <div class="wiki-content">
+        <div style="margin-bottom:1.6rem;">
+          <p class="eyebrow">PYROLINKVR // KNOWLEDGE BASE</p>
+          <h1 class="section-title" style="margin-bottom:0.45rem;">PyrolinkVR Wiki</h1>
+          <p style="color:var(--text-secondary); margin:0;">
+            Setup guides, Hybrid Foveated tuning, tracking passthrough, updates, and diagnostics across Windows, Linux, Android VR headsets, and Steam Frame.
+          </p>
+        </div>
+
+        <div id="wiki-empty" class="wiki-empty">// NO MATCHING SECTOR — CLEAR FILTER TO VIEW ALL DOCS</div>
+
+        <article id="getting-started" class="wiki-article">
+          <h2>01. Getting Started (Windows PC)</h2>
+          <p>
+            The Windows PC streamer runs on <strong>Windows 10 / 11 (64-bit)</strong> with NVIDIA RTX/GTX, AMD Radeon, or Intel GPUs.
+            The official installer bundles a self-contained runtime, the SteamVR driver, the OpenXR eye/face tracking layer, and ADB tools for Android headsets.
+          </p>
+
+          <h3>Option A: Windows Installer (Recommended)</h3>
+          <ol>
+            <li>Close SteamVR if it is currently open.</li>
+            <li>Download <code>PyrolinkVR-&lt;version&gt;-setup.exe</code> from <a href="https://github.com/system-vr/PyrolinkVR/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and run it. No administrator permissions are required (installs under <code>%LocalAppData%\Programs\PyrolinkVR</code>).</li>
+            <li>Choose whether PyrolinkVR starts in the <strong>System Tray</strong> (recommended) or as a <strong>Normal Window</strong>, and optionally tick Windows Firewall rules.</li>
+            <li>On the <strong>Android Headset App (Optional)</strong> page, plug in your Android VR headset via USB to install or update the APK right inside the installer — or click <strong>Next</strong> to skip (especially for Linux / SteamOS headsets like Steam Frame).</li>
+            <li>On the Finish page, leave <strong>Enable weekly release update notifications</strong> and <strong>Start PyrolinkVR</strong> ticked, then click <strong>Finish</strong>.</li>
+          </ol>
+
+          <h3>Option B: Portable Zip (No Install)</h3>
+          <ol>
+            <li>Extract <code>PyrolinkVR-&lt;version&gt;-win-x64-portable.zip</code> to any folder.</li>
+            <li>For SteamVR mode, close SteamVR and run the driver registration script once:</li>
+          </ol>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\vrdriver\pyrolinkvr\install-driver.ps1</code></pre>
+          </div>
+          <p>Run <code>PyrolinkVR.exe</code>, open PyrolinkVR on your headset, and tap <strong>Connect</strong>.</p>
+        </article>
+
+        <article id="linux-host" class="wiki-article">
+          <h2>02. Linux, Bazzite &amp; SteamOS PC Host</h2>
+          <p>
+            PyrolinkVR supports native Linux PC VR streaming via SteamVR Vulkan DirectMode (zero-copy DMA-BUF / <code>OPAQUE_FD</code>) and Wayland ScreenCast Portal / PipeWire desktop capture.
+          </p>
+
+          <h3>Bazzite, SteamOS &amp; Immutable Distros (<code>.run</code> Installer)</h3>
+          <p>Installs in user space (<code>~/.local/share/pyrolinkvr</code>) with no <code>sudo</code> or immutable system overlay needed, and registers SteamVR drivers across native, Flatpak, and custom Steam libraries:</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>chmod +x pyrolinkvr-*-linux-x64.run
+./pyrolinkvr-*-linux-x64.run</code></pre>
+          </div>
+          <p>To uninstall later, run <code>~/.local/share/pyrolinkvr/uninstall.sh</code>.</p>
+
+          <h3>Ubuntu &amp; Debian (<code>.deb</code> Package)</h3>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>sudo apt install ./pyrolinkvr_*_amd64.deb
+# If SteamVR driver registration was skipped, run once as your desktop user (SteamVR closed):
+pyrolinkvr-install-driver</code></pre>
+          </div>
+          <div class="callout">
+            <strong>Wayland Desktop Tip:</strong> On Wayland desktops (KDE Plasma, GNOME, Hyprland), accept the ScreenCast portal prompt on first connect and grant restore permission so future sessions connect smoothly.
+          </div>
+        </article>
+
+        <article id="android-headsets" class="wiki-article">
+          <h2>03. Android VR Headset Setup</h2>
+          <p>
+            Applies to <strong>Play For Dream MR</strong>, <strong>Meta Quest 3 / Pro / 3S / 2</strong>, <strong>Pico</strong>, <strong>Samsung Galaxy XR</strong>, <strong>HTC Vive Focus</strong>, and other OpenXR Android 10+ headsets.
+          </p>
+
+          <h3>Method 1: 1-Click USB Install (Easiest)</h3>
+          <ol>
+            <li>Enable <strong>Developer Mode / USB Debugging</strong> on your headset.</li>
+            <li>Connect your headset to your PC with a USB cable and accept <strong>"Always allow from this computer"</strong> inside the headset.</li>
+            <li>Use either the <strong>Android Headset App (Optional)</strong> page inside the Windows installer, or open <strong>PyrolinkVR &rarr; Advanced &rarr; Android Headset App (USB)</strong> and click <strong>Install / Update via USB</strong>. PyrolinkVR finds or downloads the matching APK, verifies its SHA-256 checksum, installs it, and launches it on the headset.</li>
+          </ol>
+
+          <h3>Method 2: Manual ADB Install</h3>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>adb install -r pyrolinkvr-*-android.apk</code></pre>
+          </div>
+        </article>
+
+        <article id="steam-frame" class="wiki-article">
+          <h2>04. Steam Frame (ARM64 SteamOS) Setup</h2>
+          <div class="callout warn">
+            <strong>Linux / SteamOS Headsets Only:</strong> Steam Frame runs native SteamOS Linux (ARM64) and does <strong>not</strong> use the Android <code>.apk</code>. Use <code>pyrolinkvr-&lt;version&gt;-steamframe-arm64.zip</code>.
+          </div>
+
+          <h3>Installing on Steam Frame</h3>
+          <ol>
+            <li>Download <code>pyrolinkvr-&lt;version&gt;-steamframe-arm64.zip</code> from <a href="https://github.com/system-vr/PyrolinkVR/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> onto your Steam Frame (or transfer it via Desktop Mode / SteamOS Devkit Client / Frameloader).</li>
+            <li>Extract the archive and run the bundled installer script:</li>
+          </ol>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>chmod +x install-steamframe.sh pyrolinkvr-frame.sh
+./install-steamframe.sh</code></pre>
+          </div>
+          <p>
+            This installs the bundle to <code>~/.local/share/pyrolinkvr-client</code> and registers a Desktop shortcut with icon.
+            To launch from Game Mode / SteamVR, open Steam in Desktop Mode &rarr; <strong>Games &rarr; Add a Non-Steam Game to My Library</strong> &rarr; select <strong>PyrolinkVR</strong>.
+          </p>
+          <p>To uninstall at any time: <code>./install-steamframe.sh --uninstall</code>.</p>
+        </article>
+
+        <article id="connections" class="wiki-article">
+          <h2>05. Choosing Your Connection: Wi-Fi, USB 3, or Ethernet</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transport</th>
+                  <th>How It Connects</th>
+                  <th>Best For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>5 / 6 GHz Wi-Fi (UDP)</strong></td>
+                  <td>Auto-discovers your PC over LAN (<code>UDP 40210</code>). Uses paced XOR-FEC, DSCP QoS, delay-based ABR, and optional adaptive jitter buffer.</td>
+                  <td>Room-scale wireless freedom. Wire your PC with Ethernet to a nearby 5 GHz or 6 GHz router.</td>
+                </tr>
+                <tr>
+                  <td><strong>Direct USB 3 (Wired)</strong></td>
+                  <td>Plug in a USB 3 cable with USB debugging enabled. The streamer automatically maintains <code>adb reverse</code> tunnels (<code>TCP 40221–40222</code>).</td>
+                  <td>Minimal interference, low jitter, and charging during play on Android headsets.</td>
+                </tr>
+                <tr>
+                  <td><strong>USB-C Ethernet</strong></td>
+                  <td>Connect a USB-C Ethernet adapter on the same private LAN. Upgrades to 48 KB Framed TCP with automatic unplug recovery.</td>
+                  <td>Seated sims needing steady high bitrates over a wired LAN link.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Built-in Speed Test:</strong> Tap <strong>Speed Test</strong> in the headset lobby to measure link throughput, packet loss, and spike latency before launching a title.
+          </p>
+        </article>
+
+        <article id="video-quality" class="wiki-article">
+          <h2>06. Video Modes, Foveation &amp; Tuning</h2>
+
+          <h3>Available Codec Modes</h3>
+          <ul>
+            <li><strong>Hybrid (Default — Recommended):</strong> Streams the wide periphery via hardware HEVC and your eye-tracked center via intra-frame PyroWave GPU wavelets. Delivers crisp center clarity and smooth Wi-Fi headroom at typical bitrates of 160–350 Mbps.</li>
+            <li><strong>PyroWave (Pure Wavelet):</strong> Pure GPU wavelet streaming with optional <strong>4:4:4 Focus Color</strong> (sharp cockpit gauges, UI text, and desktop reading) and <strong>CDF 9/7</strong> smooth-gradient wavelets.</li>
+          </ul>
+
+          <h3>Key Settings Explained</h3>
+          <ul>
+            <li><strong>Bitrate Cap:</strong> Start around <code>250–350 Mbps</code> on strong 6 GHz Wi-Fi or wired USB/Ethernet, or <code>150–220 Mbps</code> on 5 GHz Wi-Fi. Keeping <strong>Adaptive Bitrate (ABR)</strong> on <code>Auto</code> helps absorb brief Wi-Fi dips smoothly.</li>
+            <li><strong>Smoothness (Jitter Buffer):</strong> <code>Smooth</code> absorbs occasional Wi-Fi spikes (+1 frame buffer when active). Switch to <code>Low Lat</code> on wired USB/Ethernet or ultra-clean 6 GHz links for lower motion-to-photon latency.</li>
+            <li><strong>Motion Reprojection:</strong> Leave on <code>Auto</code> to engage headset-side synthesis (<code>OpenXR SpaceWarp</code>, <code>Optical Flow</code>, or <code>Half-Rate Lock</code>) when a demanding game dips below native refresh rate.</li>
+          </ul>
+        </article>
+
+        <article id="tracking" class="wiki-article">
+          <h2>07. Eye, Face &amp; Hand Tracking</h2>
+          <ul>
+            <li><strong>OpenXR Implicit Layer:</strong> Installed on Windows and Linux to pass native headset eye gaze, facial expressions, and hand skeletons directly into OpenXR PC VR apps.</li>
+            <li><strong>Automatic VRChat OSC Eye Tracking:</strong> During VR sessions, PyrolinkVR forwards eye gaze and blink data over loopback-only UDP (<code>127.0.0.1:9000</code>, staying strictly local on your PC) so VRChat OSC works out of the box.</li>
+            <li><strong>Lighthouse + Camera Fingers:</strong> Pair Index/Lighthouse tracked controllers with your headset's optical hand/finger tracking (runs inside <code>vrserver</code> without injecting into game processes).</li>
+          </ul>
+        </article>
+
+        <article id="audio" class="wiki-article">
+          <h2>08. Audio &amp; Microphone Routing</h2>
+          <ul>
+            <li><strong>3-Way Audio Output:</strong> Switch live between <strong>Headset Only</strong>, <strong>Headset + PC Speakers</strong>, or <strong>PC Only</strong> from the <strong>Audio &amp; Input</strong> tab.</li>
+            <li><strong>Headset Microphone Uplink:</strong> Streams your headset's mic to your PC with adjustable live gain and a built-in soft-knee limiter to reduce clipping.</li>
+            <li><strong>SteamVR Dashboard Panel:</strong> Toggle HUD overlay, adjust bitrate, or check headset battery from SteamVR's bottom dashboard tray without lifting your headset.</li>
+          </ul>
+        </article>
+
+        <article id="updates" class="wiki-article">
+          <h2>09. In-App Updates &amp; Keeping Your Headset in Sync</h2>
+          <ul>
+            <li><strong>Verified PC Self-Updater (Windows):</strong> Enable <strong>Release Update Notifications</strong> in <strong>Advanced</strong> (or tick it on the installer's Finish page). When a newer release is out, click <strong>Download &amp; Install</strong> — PyrolinkVR downloads the official GitHub Release installer, verifies its SHA-256 digest against <code>SHA256SUMS.txt</code>, upgrades silently, and relaunches.</li>
+            <li><strong>1-Click Android Headset Updates:</strong> Plugging in an Android headset running an older client surfaces a banner to update it over USB in one click.</li>
+            <li><strong>Steam Frame Updates:</strong> Download the latest <code>pyrolinkvr-&lt;version&gt;-steamframe-arm64.zip</code> and re-run <code>./install-steamframe.sh</code> to update in place while keeping saved settings.</li>
+          </ul>
+        </article>
+
+        <article id="troubleshooting" class="wiki-article">
+          <h2>10. Troubleshooting &amp; Diagnostics</h2>
+
+          <h3>Headset Cannot Find PC on Wi-Fi</h3>
+          <ul>
+            <li>Set your PC network profile to <strong>Private</strong> (Windows typically blocks inbound LAN discovery on Public networks).</li>
+            <li>Allow PyrolinkVR through your firewall on <code>UDP 40210</code> (discovery), <code>UDP 40220–40260</code> (stream), and <code>TCP 40221–40222</code> (USB / Ethernet). The Windows installer can add these rules via the <em>Windows Firewall</em> task checkbox.</li>
+          </ul>
+
+          <h3>High "WAIT" Latency in Specific Games (e.g. Unreal Engine 5 Titles)</h3>
+          <p>
+            On the in-VR HUD, <code>WAIT</code> reflects queuing time outside active GPU render, encode, network, and decode work.
+            When GPU frame time is low and Wi-Fi looks healthy, elevated <code>WAIT</code> usually stems from a game's internal 2–3 frame render queue or the headset's <code>+1</code> frame jitter buffer:
+          </p>
+          <ul>
+            <li>Try setting <strong>Advanced &rarr; Smoothness (Jitter Buffer)</strong> to <code>Low Lat</code> (or slightly lowering your Bitrate Cap).</li>
+            <li>In NVIDIA Control Panel, set <strong>Virtual Reality pre-rendered frames</strong> to <code>1</code> for that title.</li>
+          </ul>
+
+          <h3>Dual-GPU PCs (Integrated Graphics + Dedicated GPU)</h3>
+          <p>
+            PyrolinkVR scores and binds its SteamVR driver, encoder, and PyroWave Vulkan device to your discrete GPU's matching DXGI LUID.
+            To select a specific adapter manually, set <code>PYROLINKVR_HWENC_ADAPTER</code> (for example, <code>nvidia</code> or an adapter index).
+          </p>
+
+          <h3>OpenXR Active Runtime &amp; Third-Party Layers</h3>
+          <p>
+            Check the top-right <strong>Health</strong> pill in the desktop window. If it flags an active OpenXR runtime mismatch, open <strong>SteamVR Settings &rarr; OpenXR</strong> and click <strong>Set SteamVR as OpenXR Runtime</strong>. Disabling unused third-party implicit OpenXR layers can also resolve DX12 conflicts.
+          </p>
+
+          <h3>1-Click Bug Reports &amp; Session Log Bundles</h3>
+          <p>
+            PyrolinkVR records compact, redacted session bundles (PC streamer log, headset log, OpenXR layer log, and SteamVR logs) under <code>%LocalAppData%\PyrolinkVR\logs\sessions\</code> (or <code>~/.local/share/PyrolinkVR/logs/sessions/</code> on Linux).
+            Open the <strong>Logs</strong> tab and click <strong>Report Issue</strong> to zip the latest bundle, copy a summary to your clipboard, and open a pre-filled GitHub issue form.
+          </p>
+        </article>
+
+        <article id="faq" class="wiki-article">
+          <h2>11. Frequently Asked Questions</h2>
+
+          <details class="faq-item">
+            <summary>Is PyrolinkVR free and open source?</summary>
+            <p>Yes. PyrolinkVR is free and open source on <a href="https://github.com/system-vr/PyrolinkVR" target="_blank" rel="noopener noreferrer">GitHub</a>, with pre-built installers and release checksums published via GitHub Actions.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does PyrolinkVR require an account or send data to the cloud?</summary>
+            <p>No. Discovery, pairing (Ed25519 + X25519 + AES-256-GCM), and streaming stay on your local network or USB cable. Outbound requests happen only when you enable update notifications or manually check for / download a release.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which GPUs are supported on the PC host?</summary>
+            <p>NVIDIA GeForce RTX/GTX, AMD Radeon, and Intel GPUs with Vulkan 1.2+ support on Windows 10/11 and Linux.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does the USB Headset installer say "Android headsets only"?</summary>
+            <p>Android-based headsets (Play For Dream MR, Meta Quest, Pico, Galaxy XR) install an <code>.apk</code> over ADB. Steam Frame runs native SteamOS Linux (ARM64) and uses <code>pyrolinkvr-&lt;version&gt;-steamframe-arm64.zip</code> instead — PyrolinkVR guards against pushing an APK to Steam Frame.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I switch between Wi-Fi and Wired USB / Ethernet easily?</summary>
+            <p>Yes. Plug in a USB 3 cable (with USB Debugging enabled) or a USB-C Ethernet adapter on the same LAN — PyrolinkVR detects the wired path and switches over without re-entering IP addresses.</p>
+          </details>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-display); color:var(--text-primary); letter-spacing:0.12em;">PYROLINKVR</strong>
+        <p class="footer-note">Community-driven PC VR streaming &middot; Built for clarity and low latency.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="./">Wiki</a>
+        <a href="https://github.com/system-vr/PyrolinkVR" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/system-vr/PyrolinkVR/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/system-vr/PyrolinkVR/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">&uarr;</button>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

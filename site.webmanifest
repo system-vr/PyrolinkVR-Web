@@ -1,0 +1,23 @@
+{
+  "name": "PyrolinkVR",
+  "short_name": "PyrolinkVR",
+  "description": "Ultra-low-latency PC VR streaming with Hybrid Foveated Mode over Wi-Fi, USB 3, and Ethernet.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#00e5ff",
+  "icons": [
+    {
+      "src": "./assets/img/pyrolinkvr_logo_tile_256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/img/pyrolinkvr_logo_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
